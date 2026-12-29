@@ -54,7 +54,7 @@ dialog::backdrop{animation:backdrop-in .2s ease both}
 .sidebar-trigger:hover{transform:translateY(-50%) translateX(3px)}
 .sidebar-trigger.hidden{opacity:0;pointer-events:none}
 .sidebar-close{margin-left:auto;border:0;background:none;color:#d5e4de;font-size:28px;line-height:1;padding:3px 7px}
-.mobile-menu{display:inline-flex}
+.mobile-menu{display:none}
 .avatar{border:0;cursor:pointer}
 .user-name{font-size:13px;color:var(--muted);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .loading-screen,.access-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--deep);color:#fff;text-align:center;padding:24px}
@@ -79,5 +79,5 @@ dialog::backdrop{animation:backdrop-in .2s ease both}
 .dark .access-card input{background:#162622;color:#eff7ec;border-color:#395347}
 @keyframes loading-slide{0%{transform:translateX(-110%)}50%{transform:translateX(110%)}100%{transform:translateX(240%)}}
 @keyframes logo-float{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(2deg)}}
-@media(max-width:760px){.sidebar-trigger{top:18px;transform:none;border-radius:12px;height:43px}.sidebar-trigger:hover{transform:translateX(2px)}.sidebar-trigger.hidden{transform:none}.user-name{display:none}.access-card{padding:43px 24px 25px}.access-card h1{font-size:26px}}
+@media(max-width:760px){.sidebar-trigger{display:none}.mobile-menu{display:inline-flex}.sidebar-trigger{top:18px;transform:none;border-radius:12px;height:43px}.sidebar-trigger:hover{transform:translateX(2px)}.sidebar-trigger.hidden{transform:none}.user-name{display:none}.access-card{padding:43px 24px 25px}.access-card h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.loading-logo,.access-orb,.loading-bar i{animation:none!important}}
