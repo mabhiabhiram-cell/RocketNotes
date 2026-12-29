@@ -1,6 +1,6 @@
-# LearnSphere — personal learning workspace
+# RocketNotes — personal learning workspace
 
-## Run locally (no ChatGPT account needed)
+## Runs locally 
 
 Install Node.js 18 or newer. Extract the project ZIP and open this folder in VS Code.
 In the VS Code terminal run:
