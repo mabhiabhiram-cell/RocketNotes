@@ -21,17 +21,9 @@ The tests exercise the application logic and event handlers in a simulated DOM, 
 
 ## GitHub and Netlify
 
-Create a new empty GitHub repository called learnsphere. In this project directory run:
+The project repository is [mabhiabhiram-cell/RocketNotes](https://github.com/mabhiabhiram-cell/RocketNotes). The repository name is RocketNotes; the application remains LearnSphere.
 
-```bash
-git init -b main
-git add .
-git commit -m "Initial LearnSphere release"
-git remote add origin https://github.com/YOUR_USERNAME/learnsphere.git
-git push -u origin main
-```
-
-Sign in to GitHub using its supported authentication flow; do not save passwords or access tokens in the code. In Netlify, import an existing project from GitHub, choose the repository, and deploy. The included netlify.toml sets publish directory to dist and build command to npm test. Keep the project on a free plan if desired; provider terms and quotas can change. Alternatively, deploy only the dist folder with Netlify's manual deployment UI.
+In Netlify, import this GitHub repository and deploy. The included netlify.toml sets publish directory to dist and build command to npm test. Keep the project on a free plan if desired; provider terms and quotas can change. Alternatively, deploy only the dist folder with Netlify's manual deployment UI.
 
 ## How it works
 
