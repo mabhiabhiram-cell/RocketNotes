@@ -21,7 +21,7 @@ The tests exercise the application logic and event handlers in a simulated DOM, 
 
 ## GitHub and Netlify
 
-The project repository is [mabhiabhiram-cell/RocketNotes](https://github.com/mabhiabhiram-cell/RocketNotes). The repository name is RocketNotes; the application remains LearnSphere.
+The project repository is [mabhiabhiram-cell/RocketNotes](https://github.com/mabhiabhiram-cell/RocketNotes). The repository and application are now named RocketNotes.
 
 In Netlify, import this GitHub repository and deploy. The included netlify.toml sets publish directory to dist and build command to npm test. Keep the project on a free plan if desired; provider terms and quotas can change. Alternatively, deploy only the dist folder with Netlify's manual deployment UI.
 
