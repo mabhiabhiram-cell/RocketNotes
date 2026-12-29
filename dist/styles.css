@@ -100,3 +100,15 @@ dialog::backdrop{animation:backdrop-in .2s ease both}
 @keyframes snow-fall{0%{transform:translate3d(0,-12px,0) rotate(0)}50%{transform:translate3d(18px,55vh,0) rotate(170deg)}100%{transform:translate3d(-12px,105vh,0) rotate(360deg)}}
 @keyframes light-glow{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.festive-lights i,.snowflake{animation:none!important}.snowflake{top:20px;opacity:.25}}
+
+.hero-progress-orbit{position:absolute;left:50%;top:50%;width:176px;height:176px;margin:-88px 0 0 -88px;border:1px dashed #d9edba55;border-radius:50%;z-index:2;pointer-events:none;animation:hero-orbit-spin 7s linear infinite}
+.hero-progress-orbit:before,.hero-progress-orbit:after{content:'';position:absolute;border-radius:50%;background:#d9edba;box-shadow:0 0 10px #d9edba88}
+.hero-progress-orbit:before{width:7px;height:7px;left:20px;top:24px}
+.hero-progress-orbit:after{width:5px;height:5px;right:16px;bottom:31px}
+.orbit-dot{position:absolute;display:block;border-radius:50%;box-shadow:0 0 9px currentColor}
+.dot-one{width:10px;height:10px;left:50%;top:-5px;background:#d9edba;color:#d9edba}
+.dot-two{width:8px;height:8px;right:-4px;top:50%;background:#e7aa4e;color:#e7aa4e}
+.dot-three{width:6px;height:6px;left:9px;bottom:12px;background:#75b9d1;color:#75b9d1}
+.hero-card{z-index:1}
+@keyframes hero-orbit-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hero-progress-orbit{animation:none!important}}
