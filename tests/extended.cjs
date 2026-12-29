@@ -4,7 +4,7 @@ const storage=new Map();
 const context={console,Intl,Date,Math,JSON,URL,Blob,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},document:{createElement:()=>({click(){downloaded={href:this.href,name:this.download}}}),getElementById:k=>elements[k]||null,documentElement:{classList:{toggle(){}}},addEventListener:(evt,fn)=>handlers[evt]=fn,title:''},navigator:{},location:{protocol:'file:'},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},confirm:()=>true,FormData:class {constructor(form){this.data=form.values} [Symbol.iterator](){return Object.entries(this.data)[Symbol.iterator]()}}};
 context.window=context;context.scrollTo=()=>{};vm.createContext(context);
 for(const f of ['topics.js','content.js','app.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),context,{filename:f});
-const run=code=>vm.runInContext(code,context);const form=(id,values)=>handlers.submit({preventDefault(){},target:{id,values}});
+const run=code=>vm.runInContext(code,context);const form=(id,values)=>handlers.submit({preventDefault(){},target:{id:{},values,getAttribute:()=>id}});
 
 (async()=>{
 const click=action=>handlers.click({preventDefault(){},target:{closest:()=>({dataset:{act:action}})}});

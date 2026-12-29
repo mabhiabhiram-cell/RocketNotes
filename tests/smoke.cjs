@@ -4,7 +4,7 @@ const storage=new Map();
 const context={console,Intl,Date,Math,JSON,URL,Blob,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},document:{getElementById:k=>elements[k]||null,documentElement:{classList:{toggle(){}}},addEventListener:(evt,fn)=>handlers[evt]=fn,title:''},navigator:{},location:{protocol:'file:'},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},confirm:()=>true,FormData:class {constructor(form){this.data=form.values} [Symbol.iterator](){return Object.entries(this.data)[Symbol.iterator]()}}};
 context.window=context;context.scrollTo=()=>{};vm.createContext(context);
 for(const f of ['topics.js','content.js','app.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),context,{filename:f});
-const run=code=>vm.runInContext(code,context);const form=(id,values)=>handlers.submit({preventDefault(){},target:{id,values}});
+const run=code=>vm.runInContext(code,context);const form=(id,values)=>handlers.submit({preventDefault(){},target:{id:{},values,getAttribute:()=>id}});
 assert.equal(run('P().topics.length'),231);assert.equal(run('stats().total'),197);run('render()');assert.match(elements.app.innerHTML,/Make progress today/);
 run('showAccess()');assert.match(elements.app.innerHTML,/RocketNotes/);run('setAccess("Bro")');assert.equal(JSON.parse(storage.get('rocketnotes-access-v1')).name,'Bro');run('act("logout")');assert.match(elements.app.innerHTML,/Continue as guest/);
 const t=run('P().topics.find(t=>t.title==="Percentages").id');
