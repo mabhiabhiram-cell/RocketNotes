@@ -6,7 +6,7 @@ context.window=context;context.scrollTo=()=>{};vm.createContext(context);
 for(const f of ['topics.js','content.js','app.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),context,{filename:f});
 const run=code=>vm.runInContext(code,context);const form=(id,values)=>handlers.submit({preventDefault(){},target:{id:{},values,getAttribute:()=>id}});
 assert.equal(run('P().topics.length'),231);assert.equal(run('stats().total'),197);run('render()');assert.match(elements.app.innerHTML,/Make progress today/);
-run('showAccess()');assert.match(elements.app.innerHTML,/RocketNotes/);run('setAccess("Bro")');assert.equal(JSON.parse(storage.get('rocketnotes-access-v1')).name,'Bro');run('act("logout")');assert.match(elements.app.innerHTML,/Continue as guest/);
+run('showAccess()');assert.match(elements.app.innerHTML,/RocketNotes/);run('setAccess("Bro")');assert.equal(JSON.parse(storage.get('rocketnotes-access-v1')).name,'Bro');run('act("logout")');assert.match(elements.dialog.innerHTML,/Logout from RocketNotes/);run('act("logout-confirm")');assert.match(elements.app.innerHTML,/Continue as guest/);
 const t=run('P().topics.find(t=>t.title==="Percentages").id');
 run(`openLesson('${t}')`);assert.match(elements.app.innerHTML,/Visualise the concept/);run(`setStatus('${t}','Learned')`);assert.equal(run('P().reviews.length'),5);assert.equal(run('stats().done'),1);
 run(`act('topic-quiz:${t}')`);run('act("quiz-option:2");act("quiz-check")');assert.equal(run('stats().correct'),1);run('act("quiz-next");act("quiz-option:0");act("quiz-check")');assert.equal(run('stats().attempted'),2);assert.equal(run('P().mistakes.length'),1);

@@ -56,6 +56,10 @@ dialog::backdrop{animation:backdrop-in .2s ease both}
 .sidebar-close{margin-left:auto;border:0;background:none;color:#d5e4de;font-size:28px;line-height:1;padding:3px 7px}
 .mobile-menu{display:inline-flex}
 .avatar{border:0;cursor:pointer}
+.logout-button svg,.home-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logout-button{background:#d3e6d7}
+.home-button{width:43px;height:43px;padding:0}
+.home-button svg{width:21px;height:21px}
 .user-name{font-size:13px;color:var(--muted);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .loading-screen,.access-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--deep);color:#fff;text-align:center;padding:24px}
 .loading-logo,.access-orb{width:82px;height:82px;border-radius:24px;background:#d9edba;color:#123b35;display:grid;place-items:center;font-size:45px;box-shadow:0 18px 45px #0003;animation:logo-float 1.6s ease-in-out infinite alternate}
@@ -81,3 +85,18 @@ dialog::backdrop{animation:backdrop-in .2s ease both}
 @keyframes logo-float{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(2deg)}}
 @media(max-width:760px){.sidebar-trigger{display:none}.mobile-menu{display:inline-flex}.sidebar-trigger.hidden{transform:none}.user-name{display:none}.access-card{padding:43px 24px 25px}.access-card h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.loading-logo,.access-orb,.loading-bar i{animation:none!important}}
+
+.winter-effects{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.festive-lights{position:fixed;top:0;left:0;right:0;height:13px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 18px}
+.festive-lights:before{content:'';position:absolute;left:0;right:0;top:3px;height:1px;background:#ffffff55}
+.festive-lights i{width:7px;height:9px;border-radius:50%;margin-top:3px;box-shadow:0 0 7px currentColor;animation:light-glow 2.2s ease-in-out infinite alternate}
+.festive-lights .light-0{background:#e2705a;color:#e2705a}
+.festive-lights .light-1{background:#d9edba;color:#d9edba;animation-delay:.35s}
+.festive-lights .light-2{background:#e7aa4e;color:#e7aa4e;animation-delay:.7s}
+.festive-lights .light-3{background:#75b9d1;color:#75b9d1;animation-delay:1.05s}
+.snowflake{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:.55;filter:blur(.2px);animation:snow-fall var(--d) linear infinite;animation-delay:var(--delay)}
+.snowflake:nth-child(3n){border-radius:1px;transform:rotate(45deg)}
+.snowflake:nth-child(4n){opacity:.32}
+@keyframes snow-fall{0%{transform:translate3d(0,-12px,0) rotate(0)}50%{transform:translate3d(18px,55vh,0) rotate(170deg)}100%{transform:translate3d(-12px,105vh,0) rotate(360deg)}}
+@keyframes light-glow{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.festive-lights i,.snowflake{animation:none!important}.snowflake{top:20px;opacity:.25}}
